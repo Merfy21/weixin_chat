@@ -1,13 +1,25 @@
 {
-  "pages":[
-    "pages/index/index",
-    "pages/chat/chat"
+  "pages": [
+    "pages/index/index"
   ],
-  "window":{
-    "backgroundTextStyle":"black",
+  "subpackages": [
+    {
+      "root": "pages/chat",
+      "pages": ["chat"]
+    }
+  ],
+  "preloadRule": {
+    "pages/index/index": {
+      "packages": ["pages/chat"],
+      "network": "all"
+    }
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "window": {
+    "backgroundTextStyle": "black",
     "navigationBarBackgroundColor": "#eee",
     "navigationBarTitleText": "首页",
-    "navigationBarTextStyle":"black",
-    "navigationStyle":"default"
+    "navigationBarTextStyle": "black",
+    "navigationStyle": "default"
   }
 }

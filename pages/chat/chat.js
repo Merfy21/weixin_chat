@@ -2,6 +2,7 @@
 const app = getApp()
 var websocket = require('../../utils/websocket.js');
 var utils = require('../../utils/util.js');
+const MAX_MESSAGES = 100;
 Page({
 
   /**
@@ -28,13 +29,17 @@ Page({
     }
     //调通接口
     websocket.connect(this.data.userInfo, function (res) {
-      // console.log(JSON.parse(res.data))
-      var list = []
-      list = that.data.newslist
-      list.push(JSON.parse(res.data))
-      that.setData({
-        newslist: list
-      })
+      var newItem = JSON.parse(res.data)
+      var currentLength = that.data.newslist.length
+      if (currentLength < MAX_MESSAGES) {
+        var update = {}
+        update['newslist[' + currentLength + ']'] = newItem
+        that.setData(update)
+      } else {
+        var truncated = that.data.newslist.slice(-MAX_MESSAGES + 1)
+        truncated.push(newItem)
+        that.setData({ newslist: truncated })
+      }
     })
   },
   // 页面卸载
@@ -104,7 +109,7 @@ Page({
           url: 'http://192.168.137.91/index/index/upload', //仅为示例，非真实的接口地址
           filePath: tempFilePaths[0],
           name: 'file',
-          headers: {
+          header: {
             'Content-Type': 'form-data'
           },
           success: function (res) {
