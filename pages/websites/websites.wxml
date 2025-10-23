@@ -1,0 +1,11 @@
+<view class="container">
+  <block wx:for="{{sites}}" wx:key="name">
+    <view class="site-item" bindtap="openSite" data-url="{{item.url}}">
+      <text class="site-name">{{item.name}}</text>
+      <text class="site-url">{{item.url}}</text>
+    </view>
+  </block>
+  <view class="tip">
+    <text>提示：需要在小程序后台将域名加入业务域名白名单。</text>
+  </view>
+</view>

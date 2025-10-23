@@ -1,7 +1,10 @@
 {
   "pages":[
     "pages/index/index",
-    "pages/chat/chat"
+    "pages/chat/chat",
+    "pages/websites/websites",
+    "pages/webview/webview",
+    "pages/community/community"
   ],
   "window":{
     "backgroundTextStyle":"black",

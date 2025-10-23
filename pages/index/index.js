@@ -19,6 +19,16 @@ Page({
       url: '../chat/chat'
     })
   },
+  toWebsites: function () {
+    wx.navigateTo({
+      url: '../websites/websites'
+    })
+  },
+  toCommunity: function () {
+    wx.navigateTo({
+      url: '../community/community'
+    })
+  },
   onLoad: function () {
     console.log(app.globalData.userInfo)
     if (app.globalData.userInfo) {
