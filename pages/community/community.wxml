@@ -1,0 +1,17 @@
+<view class="container">
+  <form class="composer" bindsubmit="createPost">
+    <textarea name="content" placeholder="说点什么吧..." value="{{draft}}" bindinput="onDraftChange" maxlength="300" auto-height></textarea>
+    <button formType="submit" type="primary" size="mini">发布</button>
+  </form>
+
+  <block wx:for="{{posts}}" wx:key="id">
+    <view class="post">
+      <view class="meta">
+        <image class="avatar" src="{{item.user.avatarUrl || '/pages/chat/images/avator.png'}}" />
+        <text class="name">{{item.user.nickName || '匿名用户'}}</text>
+        <text class="time">{{item.time}}</text>
+      </view>
+      <view class="content">{{item.content}}</view>
+    </view>
+  </block>
+</view>
